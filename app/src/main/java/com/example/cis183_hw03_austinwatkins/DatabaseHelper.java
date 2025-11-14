@@ -27,7 +27,7 @@ public class DatabaseHelper extends SQLiteOpenHelper {
 
     @Override
     public void onCreate(SQLiteDatabase db) {
-        db.execSQL("CREATE TABLE " + students_table_name + " (userId integer primary key autoincrement not null, name varchar(50), email varchar(50), major varchar(50), gpa double(50));");
+        db.execSQL("CREATE TABLE " + students_table_name + " (username varchar(50), fname varchar(50), lname varchar(50), email varchar(50), major varchar(50), age int, gpa double(50));");
         db.execSQL("CREATE TABLE " + majors_table_name + " (majorId integer primary key autoincrement not null, majorName varchar(50), majorPrefix varchar(10));");
     }
 
@@ -56,14 +56,18 @@ public class DatabaseHelper extends SQLiteOpenHelper {
     private void initStudents() {
         if (countRecordsFromTable(students_table_name) == 0) {
             SQLiteDatabase db = this.getWritableDatabase();
-
-            db.execSQL("INSERT INTO " + students_table_name + " (name, email, major, gpa) VALUES ('Austin Watkins', 'agwatkins04@gmail.com', 'Computer Science', 3.4)");
-            db.execSQL("INSERT INTO " + students_table_name + " (name, email, major, gpa) VALUES ('Chris ONeil', 'gremlin@gmail.com', 'Audio', 2.1)");
-            db.execSQL("INSERT INTO " + students_table_name + " (name, email, major, gpa) VALUES ('Zach Hadel', 'goblin@gmail.com', 'Animation', 5)");
-            db.execSQL("INSERT INTO " + students_table_name + " (name, email, major, gpa) VALUES ('Corey Spazkid', 'nightmare@gmail.com', 'Animation', 1.2)");
-            db.execSQL("INSERT INTO " + students_table_name + " (name, email, major, gpa) VALUES ('Johnny Utah', 'cops@gmail.com', 'Arts', 15)");
-            db.execSQL("INSERT INTO " + students_table_name + " (name, email, major, gpa) VALUES ('Tomar Moto', 'tony@gmail.com', 'VoiceActing', 3.9)");
-            db.execSQL("INSERT INTO " + students_table_name + " (name, email, major, gpa) VALUES ('Lyle Wrath', '2009thegame@gmail.com', 'VoiceActing', 11.1)");
+            db.execSQL("INSERT INTO " + students_table_name + " (username, fname, lname, email, age, major, gpa) VALUES ('AGWatkins04', 'Austin', 'Watkins', 'agwatkins04@gmail.com', 21, 'Computer Science', 3.4)");
+            db.execSQL("INSERT INTO " + students_table_name + " (username, fname, lname, email, age, major, gpa) VALUES ('BIGjoel89', 'Joel', 'Magquire', 'biggiejoel@gmail.com', 29, 'Mathmatics', 1.2)");
+            db.execSQL("INSERT INTO " + students_table_name + " (username, fname, lname, email, age, major, gpa) VALUES ('EasterBunny', 'Jeresmy', 'Fitzgerald', 'biter87@gmail.com', 22, 'Economics', 2.2)");
+            db.execSQL("INSERT INTO " + students_table_name + " (username, fname, lname, email, age, major, gpa) VALUES ('DayJobJanator', 'Mike', 'Schmitt', 'odormaster85@gmail.com', 19, 'Chemistry', 3.9)");
+            db.execSQL("INSERT INTO " + students_table_name + " (username, fname, lname, email, age, major, gpa) VALUES ('EVILWIZARD4', 'Evil', 'Wizard', 'castmaster@evilwizard.net', 9623, 'Necromany', 84.2)");
+            db.execSQL("INSERT INTO " + students_table_name + " (username, fname, lname, email, age, major, gpa) VALUES ('WatcherInTheDank', 'Mike', 'ONiell', 'cordless@gmail.com', 29, 'Cooking', 3.4)");
+            db.execSQL("INSERT INTO " + students_table_name + " (username, fname, lname, email, age, major, gpa) VALUES ('HighJumper', 'Luigi', 'Mario', 'littlebrother@gmail.com', 40, 'Plumbing', 4.4)");
+            db.execSQL("INSERT INTO " + students_table_name + " (username, fname, lname, email, age, major, gpa) VALUES ('EZSHROOMS19', 'Mario', 'Mario', 'bigbrother@gmail.com', 37, 'Plumbing', 4.5)");
+            db.execSQL("INSERT INTO " + students_table_name + " (username, fname, lname, email, age, major, gpa) VALUES ('Sinatra1059', 'Ron', 'Hogson', 'rhog87@gmail.com', 140, 'Computer Science', 0.2)");
+            db.execSQL("INSERT INTO " + students_table_name + " (username, fname, lname, email, age, major, gpa) VALUES ('JumpKICK', 'Erika', 'Hogson', 'ehog87@gmail.com', 12, 'Mathmatics', 80.7)");
+            db.execSQL("INSERT INTO " + students_table_name + " (username, fname, lname, email, age, major, gpa) VALUES ('Sinatra1059', 'Frank', 'Hogson', 'fhog87@gmail.com', 293, 'History', 49.2)");
+            db.close();
         }
     }
 
@@ -77,6 +81,8 @@ public class DatabaseHelper extends SQLiteOpenHelper {
             db.execSQL("INSERT INTO " + majors_table_name + " (majorName, majorPrefix) VALUES ('Necromancy', 'NEC');");
             db.execSQL("INSERT INTO " + majors_table_name + " (majorName, majorPrefix) VALUES ('Economics', 'ECON');");
             db.execSQL("INSERT INTO " + majors_table_name + " (majorName, majorPrefix) VALUES ('Cooking', 'COOK');");
+            db.execSQL("INSERT INTO " + majors_table_name + " (majorName, majorPrefix) VALUES ('Plumbing', 'PLM');");
+            db.execSQL("INSERT INTO " + majors_table_name + " (majorName, majorPrefix) VALUES ('History', 'HIS');");
             db.close();
         }
     }
@@ -151,10 +157,9 @@ public class DatabaseHelper extends SQLiteOpenHelper {
 
     public void addStudentToDB(Student s) {
         SQLiteDatabase db = this.getWritableDatabase();
-        String insertStudent = "INSERT INTO " + students_table_name + " (name, email, major, gpa) VALUES ('" + s.getName() + "','" + s.getEmail() + "','" + s.getMajor() + "','" + s.getGpa() + "');";
+        String insertStudent = "INSERT INTO " + students_table_name + " (username, fname, lname, email, major, age, gpa) VALUES ('" + s.getUsername() + "','" + s.getFname() + "','" + s.getLname() + "','"  + s.getEmail() + "','" + s.getMajor() + "', '" + s.getAge() + "','"  + s.getGpa() + "');";
         db.execSQL(insertStudent);
         db.close();
-        Log.d("EEP", "Added Student to DB");
     }
     public void addMajorToDB(Major m)
     {
@@ -162,7 +167,6 @@ public class DatabaseHelper extends SQLiteOpenHelper {
         String insertMajor = "INSERT INTO " + majors_table_name + " (majorName, majorPrefix) VALUES ('" + m.getName() + "','" + m.getPrefix() + "');";
         db.execSQL(insertMajor);
         db.close();
-        Log.d("EEP", "Added Major to DB");
     }
 
     public void searchForStudent(int id, String name, String email, int major) {
@@ -171,7 +175,6 @@ public class DatabaseHelper extends SQLiteOpenHelper {
 
     public ArrayList<Student> getAllStudentData()
     {
-        //Log.d("WTF", "ghostbusetr");
         String query = "SELECT * FROM " + students_table_name + ";";
         SQLiteDatabase db = this.getReadableDatabase();
         Cursor cursor = db.rawQuery(query, null);
@@ -182,9 +185,12 @@ public class DatabaseHelper extends SQLiteOpenHelper {
             do
             {
                 Student eep = new Student();
-                eep.setName(cursor.getString(cursor.getColumnIndexOrThrow("name")));
+                eep.setUsername(cursor.getString(cursor.getColumnIndexOrThrow("username")));
+                eep.setFname(cursor.getString(cursor.getColumnIndexOrThrow("fname")));
+                eep.setLname(cursor.getString(cursor.getColumnIndexOrThrow("lname")));
                 eep.setEmail(cursor.getString(cursor.getColumnIndexOrThrow("email")));
                 eep.setMajor(cursor.getString(cursor.getColumnIndexOrThrow("major")));
+                eep.setAge(cursor.getInt(cursor.getColumnIndexOrThrow("age")));
                 eep.setGpa(cursor.getDouble(cursor.getColumnIndexOrThrow("gpa")));
                 studentSaus.add(eep);
             }
@@ -237,7 +243,6 @@ public class DatabaseHelper extends SQLiteOpenHelper {
         db.close();
         return list;
     }
-
     public int findMajorID(String name)
     {
         int pos = 1000000;
@@ -248,87 +253,171 @@ public class DatabaseHelper extends SQLiteOpenHelper {
         {
             do
             {
-                if(name == cursor.getString(cursor.getColumnIndexOrThrow("majorName")))
+                String nameCheck = cursor.getString(cursor.getColumnIndexOrThrow("majorName"));
+                if(name.equals(nameCheck))
                 {
-                    pos = Integer.parseInt(cursor.getString(cursor.getColumnIndexOrThrow("majorID")));
+                    pos = Integer.parseInt(cursor.getString(cursor.getColumnIndexOrThrow("majorId")));
                 }
             }
             while(cursor.moveToNext());
         }
         db.close();
-        return pos;
+        return pos - 1;
     }
 
-    public void updateStudent(int id, Student s)
+    public void updateStudent(Student s)
     {
         SQLiteDatabase db = this.getWritableDatabase();
         ContentValues values = new ContentValues();
-        values.put("name", s.getName());
+        //values.put("username", s.getUsername());
+        String username = s.getUsername();
+        values.put("fname", s.getFname());
+        values.put("lname", s.getLname());
         values.put("email", s.getEmail());
         values.put("major", s.getMajor());
         values.put("gpa", s.getGpa());
+        values.put("age", s.getAge());
+
+        String whereClause = "username = ?";
+        String[] whereArgs = { username };
+        //db.update("students", values, whereClause, whereArgs);
+        db.update(students_table_name, values, whereClause, whereArgs);
     }
 
-    public ArrayList<Integer> findUsersGivenCriteria(String name, String email, String username, String major, double gpa)
+    public ArrayList<Student> findUsersGivenCriteria(String username, String fname, String lname, String email, int age, String major, double gpaRange)
     {
-        ArrayList<Integer> listUsers = new ArrayList<>();
+        ArrayList<Student> listUsers = new ArrayList<>();
 
         String selectStatement = "SELECT userId FROM " + students_table_name + " WHERE ";
 
-        if(name.isEmpty())
-        {
-            selectStatement += "name is not null and ";
-        }
-        else
-        {
-            selectStatement += "name = '" + name + "' and ";
-        }
-
-        if(email.isEmpty())
-        {
-            selectStatement += "email is not null;";
-        }
-        else
-        {
-            selectStatement += "email = '" + email + "';";
-        }
-
         if(username.isEmpty())
         {
-            selectStatement += "username is not null;";
+            selectStatement += "username is not null and ";
         }
         else
         {
-            selectStatement += "username = '" + username + "';";
+            selectStatement += "username = '" + username + "' and ";
         }
-
+        if(fname.isEmpty())
+        {
+            selectStatement += "fname is not null and ";
+        }
+        else
+        {
+            selectStatement += "fname = '" + fname + "' and ";
+        }
+        if(lname.isEmpty())
+        {
+            selectStatement += "lname is not null and ";
+        }
+        else
+        {
+            selectStatement += "lname = '" + lname + "' and ";
+        }
+        if(email.isEmpty())
+        {
+            selectStatement += "email is not null and ";
+        }
+        else
+        {
+            selectStatement += "email = '" + email + "' and ";
+        }
         if(major.isEmpty())
         {
-            selectStatement += "major is not null;";
+            selectStatement += "major is not null and ";
         }
         else
         {
-            selectStatement += "major = '" + major + "';";
+            selectStatement += "major = '" + major + "' and ";
         }
-//        if(gpa != null)
-//        {
-//            selectStatement += "lname is not null;";
-//        }
-//        else
-//        {
-//            selectStatement += "lname = '" + l + "';";
-//        }
+        //RANGES
+        //  0: anything below 0;
+        //  1: anything above 0 and equals 1
+        //  2: anything above 1 and equals 2;
+        //  3: anything above 2 and equals 3;
+        //  4: anything above 3 and equals 4;
+        //  5: anything above 4;
+        if (gpaRange == 0)
+        {
+            selectStatement += "gpa <= 0 ;";
+
+        }
+        if (gpaRange == 1)
+        {
+            selectStatement += "gpa <= 1 and gpa > 0;";
+        }
+        if (gpaRange == 2)
+        {
+            selectStatement += "gpa <= 2 and gpa > 1;";
+        }
+        if (gpaRange == 3)
+        {
+            selectStatement += "gpa <= 3 and gpa > 2;";
+        }
+        if (gpaRange == 4)
+        {
+            selectStatement += "gpa <= 5 and gpa > 0;";
+        }
+        if (gpaRange == 5)
+        {
+            selectStatement += "gpa > 5;";
+        }
+        SQLiteDatabase db = this.getReadableDatabase();
+        Cursor cursor = db.rawQuery(selectStatement, null);
+
+        if(cursor.moveToFirst())
+        {
+            do
+            {
+                Student eep = new Student();
+                eep.setUsername(cursor.getString(cursor.getColumnIndexOrThrow("username")));
+                eep.setFname(cursor.getString(cursor.getColumnIndexOrThrow("fname")));
+                eep.setLname(cursor.getString(cursor.getColumnIndexOrThrow("lname")));
+                eep.setEmail(cursor.getString(cursor.getColumnIndexOrThrow("email")));
+                eep.setMajor(cursor.getString(cursor.getColumnIndexOrThrow("major")));
+                eep.setAge(cursor.getInt(cursor.getColumnIndexOrThrow("age")));
+                eep.setGpa(cursor.getDouble(cursor.getColumnIndexOrThrow("gpa")));
+                listUsers.add(eep);
+            }
+            while(cursor.moveToNext());
+        }
+
 
         return listUsers;
     }
     public void delete(Student s)
     {
+        String usernameKey = s.getUsername();
         SQLiteDatabase db = this.getWritableDatabase();
-        ArrayList<Student> eep = getAllStudentData();
 
-        
+
+        String whereClause = "username = ?";
+        String[] whereArgs = { usernameKey };
+
+        db.delete(students_table_name, whereClause, whereArgs);
+        db.close();
+    }
+
+    public ArrayList<String> getAllUsernames()
+    {
+        ArrayList<String> usernames = new ArrayList<>();
+
         String query = "SELECT * FROM " + students_table_name + ";";
+        SQLiteDatabase db = this.getReadableDatabase();
         Cursor cursor = db.rawQuery(query, null);
 
+        if(cursor.moveToFirst())
+        {
+            do
+            {
+                String eep;
+                eep = (cursor.getString(cursor.getColumnIndexOrThrow("username")));
+                usernames.add(eep);
+            }
+            while(cursor.moveToNext());
+        }
+        db.close();
+
+        return usernames;
     }
 }

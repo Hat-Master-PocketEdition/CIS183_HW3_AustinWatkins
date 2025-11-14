@@ -38,13 +38,17 @@ public class StudentAdapter extends BaseAdapter
         TextView tv_email = view.findViewById(R.id.stuCellEMAIL);
         TextView tv_major = view.findViewById(R.id.stuCellMAJOR);
         TextView tv_gpa = view.findViewById(R.id.stuCellGPA);
+        TextView tv_user = view.findViewById(R.id.stuCellUSERNAME);
+        TextView tv_age = view.findViewById(R.id.stuCellAGE);
 
         Student stu = studentList.get(position);
 
-        tv_name.setText(stu.getName());
+        tv_name.setText(stu.getFname() + " " + stu.getLname());
         tv_email.setText(stu.getEmail());
         tv_major.setText("Major: " + stu.getMajor());
-        tv_gpa.setText(String.valueOf("GPA: " + stu.getGpa()));
+        tv_gpa.setText("GPA: " + stu.getGpa());
+        tv_user.setText(stu.getUsername());
+        tv_age.setText("AGE: " + stu.getAge());
         //view.setBackgroundColor(Color.parseColor("#FFFF00"));
 
         return view;

@@ -56,9 +56,6 @@ public class AddMajor extends AppCompatActivity {
                 Major meep = new Major();
                 String newMajorName = et_majorInput.getText().toString();
                 ArrayList<String> list = db.getAllMajorNames();
-
-                //Log.d("LISTPRINT", list.get(i) + ", " + newMajorName);
-
                 if (list.contains(newMajorName))
                 {
                     tv_warning.setVisibility(View.VISIBLE);

@@ -20,14 +20,16 @@ import java.util.ArrayList;
 public class MainActivity extends AppCompatActivity {    public long getItemId(int position) {return position;}
     StudentAdapter stuAdapter;
     private ArrayList<Student> listOfStudents;
-    private ArrayList<Major> listOfMajors;
     ListView stuView;
     Button editButton;
+    Button searchButton;
     Button addStudent;
     Button del_db;
+    Intent main;
     Intent addStudentActivity;
     Intent editStudentActivity;
     Intent addMajor;
+    Intent search;
     DatabaseHelper db;
 
     @Override
@@ -44,9 +46,13 @@ public class MainActivity extends AppCompatActivity {    public long getItemId(i
         db = new DatabaseHelper(this);
         db.initAllTables();
         addMajor = new Intent(MainActivity.this, AddMajor.class);
+        search = new Intent(MainActivity.this, Search.class);
+        main = new Intent (MainActivity.this, MainActivity.class);
         addStudentActivity = new Intent(MainActivity.this, AddStudent.class);
         editStudentActivity = new Intent(MainActivity.this, UpdateStudent.class);
         stuView = findViewById(R.id.studentListView);
+
+
         editButton = findViewById(R.id.btn_main_editMajors);
         addStudent = findViewById(R.id.btn_main_addStudent);
         del_db = findViewById(R.id.btn_del_db);
@@ -55,12 +61,9 @@ public class MainActivity extends AppCompatActivity {    public long getItemId(i
         onClickListener();
 
         listOfStudents = db.getAllStudentData();
-        listOfMajors = db.getAllMajorData();
 
         stuAdapter = new StudentAdapter(this, listOfStudents);
         stuView.setAdapter(stuAdapter);
-
-        fillListView();
     }
 
     private void onClickListenerListView()
@@ -70,10 +73,13 @@ public class MainActivity extends AppCompatActivity {    public long getItemId(i
             public void onItemClick(AdapterView<?> parent, View view, int position, long id)
             {
                 Student selected = listOfStudents.get(position);
-                editStudentActivity.putExtra("studentID", position);
-                editStudentActivity.putExtra("studentName", selected.getName());
+                //editStudentActivity.putExtra("studentID", position);
+                editStudentActivity.putExtra("studentFname", selected.getFname());
+                editStudentActivity.putExtra("studentLname", selected.getLname());
+                editStudentActivity.putExtra("studentUserame", selected.getUsername());
                 editStudentActivity.putExtra("studentEmail", selected.getEmail());
                 editStudentActivity.putExtra("studentMajor", selected.getMajor());
+                editStudentActivity.putExtra("studentAge", selected.getAge());
                 editStudentActivity.putExtra("studentGPA", selected.getGpa());
                 startActivity(editStudentActivity);
             }
@@ -83,6 +89,7 @@ public class MainActivity extends AppCompatActivity {    public long getItemId(i
             public boolean onItemLongClick(AdapterView<?> parent, View view, int position, long id) {
                 Student eep = listOfStudents.get(position);
                 db.delete(eep);
+                startActivity(main);
                 return true;
             }
         });
@@ -108,13 +115,5 @@ public class MainActivity extends AppCompatActivity {    public long getItemId(i
                 finish();
             }
         });
-    }
-    private void fillListView()
-    {
-        ArrayList<Student> list = db.getAllStudentData();
-        for (int i = 0; i < list.size(); i++)
-        {
-            Log.d("HELP", list.get(i).getName());
-        }
     }
 }
